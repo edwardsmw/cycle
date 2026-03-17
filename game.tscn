@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://c45k1x0ko7nmt"]
+
+[ext_resource type="PackedScene" uid="uid://borqtbanh1bwa" path="res://area_2d.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://bv1pxky6nf8yw" path="res://game.gd" id="1_fc0e3"]
+[ext_resource type="Script" uid="uid://cb8h7w7yshxoc" path="res://camera_2d.gd" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dt31hrf2asnmo" path="res://enemy.tscn" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://cfvvd5jxq7wmg" path="res://cpu_particles_2d.gd" id="3_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://dwxoej1rdfhgl" path="res://brown.png" id="5_7jktm"]
+[ext_resource type="Script" uid="uid://bs0x1yhd3sflg" path="res://static_body_2d.gd" id="6_iotsf"]
+[ext_resource type="Texture2D" uid="uid://bcpvleuqkv4xv" path="res://brown_full.png" id="6_ryrav"]
+[ext_resource type="Texture2D" uid="uid://b2165sou7o1mr" path="res://green.png" id="7_j5wjh"]
+[ext_resource type="Script" uid="uid://b3qrdluy7jxw7" path="res://texture_progress_bar.gd" id="7_vef74"]
+[ext_resource type="Texture2D" uid="uid://dplmsu8wa6cy5" path="res://green_full.png" id="8_vef74"]
+[ext_resource type="Script" uid="uid://buim2vw4j2v5b" path="res://texture_progress_bar_2.gd" id="10_hve3p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
+size = Vector2(5730, 186)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7sc4i"]
+size = Vector2(152, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_215e1"]
+size = Vector2(210.5, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
+size = Vector2(61.5, 387)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iotsf"]
+size = Vector2(112, 205.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lc2xo"]
+size = Vector2(49.25, 1052)
+
+[sub_resource type="Theme" id="Theme_iotsf"]
+default_font_size = 40
+
+[node name="Game" type="Node2D" unique_id=1823086458 groups=["enemies"]]
+y_sort_enabled = true
+script = ExtResource("1_fc0e3")
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=1603453584]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=153900795]
+position = Vector2(1271, 93)
+shape = SubResource("RectangleShape2D_e2o6t")
+
+[node name="ColorRect" type="ColorRect" parent="floor" unique_id=2007860282]
+offset_left = -1593.0
+offset_right = 4136.0
+offset_bottom = 1221.0
+color = Color(9.0004505e-06, 0.691436, 5.7756904e-07, 1)
+
+[node name="Player" parent="." unique_id=1715432629 instance=ExtResource("1_80nbo")]
+z_index = 1
+position = Vector2(1515, -151)
+collision_layer = 2
+
+[node name="Timer_food" type="Timer" parent="Player" unique_id=727418351]
+wait_time = 1.9499999999999995
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Player" unique_id=1715235853]
+position = Vector2(-10, 60)
+emitting = false
+amount = 15
+lifetime = 1.12
+one_shot = true
+spread = 180.0
+initial_velocity_max = 158.42
+scale_amount_min = 29.9
+scale_amount_max = 39.9
+color = Color(0.3451161, 0.14510521, 0.103593536, 1)
+script = ExtResource("3_mfdv2")
+
+[node name="player_hitbox" type="Area2D" parent="Player" unique_id=573071406]
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/player_hitbox" unique_id=1782372551]
+position = Vector2(-6, 22)
+shape = SubResource("RectangleShape2D_7sc4i")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1416035881]
+position = Vector2(1500, -133)
+zoom = Vector2(0.5, 0.5)
+script = ExtResource("2_e2o6t")
+
+[node name="enemy" parent="." unique_id=1675403804 instance=ExtResource("3_feb5d")]
+position = Vector2(-1061, -154)
+collision_layer = 4
+collision_mask = 9
+
+[node name="Timer" type="Timer" parent="." unique_id=222365247]
+wait_time = 8.472999999999999
+
+[node name="toilet" type="Area2D" parent="." unique_id=455428465]
+position = Vector2(829, -1)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="toilet" unique_id=1557104164]
+position = Vector2(1018, -39)
+shape = SubResource("RectangleShape2D_215e1")
+
+[node name="ColorRect" type="ColorRect" parent="toilet" unique_id=1316609831]
+offset_left = 913.0
+offset_top = -78.0
+offset_right = 1124.0
+offset_bottom = -1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1104762309]
+script = ExtResource("6_iotsf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=796615178]
+position = Vector2(-114, -195)
+shape = SubResource("RectangleShape2D_fc0e3")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1640339102]
+offset_left = -144.0
+offset_top = -389.0
+offset_right = -81.0
+offset_bottom = -1.0
+color = Color(0.3372549, 0.31764707, 0.16078432, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=557316854]
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1683937560]
+offset_left = 20.0
+offset_top = 34.0
+offset_right = 718.0
+offset_bottom = 125.0
+texture_under = ExtResource("5_7jktm")
+texture_progress = ExtResource("6_ryrav")
+script = ExtResource("7_vef74")
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="CanvasLayer" unique_id=767974568]
+offset_left = 18.0
+offset_top = 118.0
+offset_right = 699.0
+offset_bottom = 194.0
+value = 50.0
+texture_under = ExtResource("7_j5wjh")
+texture_progress = ExtResource("8_vef74")
+script = ExtResource("10_hve3p")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=20218658]
+position = Vector2(7, -4)
+collision_mask = 3
+
+[node name="doorInteractable" type="CollisionShape2D" parent="Area2D" unique_id=238270455]
+position = Vector2(-33, -100)
+shape = SubResource("RectangleShape2D_iotsf")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1309102225]
+collision_layer = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=174642295]
+position = Vector2(-1564.375, -525)
+shape = SubResource("RectangleShape2D_lc2xo")
+
+[node name="Control" type="Control" parent="." unique_id=1542477311]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=941072260]
+layout_mode = 0
+offset_left = 904.0
+offset_top = 27.0
+offset_right = 1123.0
+offset_bottom = 135.0
+theme = SubResource("Theme_iotsf")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Currency: 0"
+
+[connection signal="action" from="Player" to="StaticBody2D" method="_on_player_action"]
+[connection signal="poopAction" from="Player" to="Player/CPUParticles2D" method="_on_player_poop_action"]
+[connection signal="timeout" from="Player/Timer_food" to="Player" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Player/player_hitbox" to="Player" method="_on_player_hitbox_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="toilet" to="Player" method="_on_toilet_body_entered"]
+[connection signal="body_exited" from="toilet" to="Player" method="_on_toilet_body_exited"]
+[connection signal="body_entered" from="Area2D" to="Player" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Player" method="_on_area_2d_body_exited"]

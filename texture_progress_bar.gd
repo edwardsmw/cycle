@@ -1,0 +1,10 @@
+extends TextureProgressBar
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$"../../Player".poopUpdate.connect(update)
+	update()
+
+func update():
+	value = $"../../Player".poop
